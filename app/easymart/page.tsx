@@ -758,14 +758,25 @@ export default function EasyMartPage() {
                 </div>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-white/10">
+              <div className="mt-8 pt-6 border-t border-white/10 flex flex-col gap-3">
+                <a
+                  href="https://www.mediafire.com/file/fyupz12p4asjj1k/EasyMart-Lite_Setup_v1.00.exe/file"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white/10 py-3.5 text-sm font-semibold text-white hover:bg-white/20 transition-all"
+                >
+                  <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 3v13m0 0-4-4m4 4 4-4M3 20h18" />
+                  </svg>
+                  تحميل EasyMart Lite — مجاناً للتجربة
+                </a>
                 <a
                   href={FACEBOOK_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center rounded-xl bg-white/10 py-3.5 text-sm font-semibold text-white hover:bg-white/20 transition-all"
+                  className="inline-flex w-full items-center justify-center rounded-xl border border-white/10 py-2.5 text-xs font-medium text-zinc-400 hover:text-white hover:border-white/20 transition-all"
                 >
-                  طلب نسخة EasyMart Lite
+                  طلب ترخيص نسخة Lite عبر فيسبوك
                 </a>
               </div>
             </div>
@@ -812,12 +823,12 @@ export default function EasyMartPage() {
                 <div className="space-y-3 text-xs sm:text-sm text-zinc-300">
                   <div className="font-semibold text-white">كل مميزات Lite بالإضافة إلى:</div>
                   <div className="flex items-start gap-2">
-                    <span className="text-cyan-400 font-bold">✨</span>
+                    <span className="text-cyan-400 font-bold">✓</span>
                     <strong className="text-white">الذكاء الاصطناعي (AI Assistant):</strong>
                     <span>توقع نفاذ السلع، تحليل المبيعات، واقتراح كميات الشراء الذكية</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <span className="text-cyan-400 font-bold">📱</span>
+                    <span className="text-cyan-400 font-bold">✓</span>
                     <strong className="text-white">تطبيق الهاتف (Android APK):</strong>
                     <span>متابعة مبيعات الصندوق لحظياً وجرد المخزن بهاتفك الذكي</span>
                   </div>
@@ -852,14 +863,25 @@ export default function EasyMartPage() {
                 </div>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-white/10">
+              <div className="mt-8 pt-6 border-t border-white/10 flex flex-col gap-3">
+                <a
+                  href="https://www.mediafire.com/file/dv41eu6van1l5nz/EasyMart-Pro_Setup_v1.00.exe/file"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 py-3.5 text-sm font-semibold text-white shadow-lg shadow-cyan-500/30 hover:brightness-110 transition-all"
+                >
+                  <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 3v13m0 0-4-4m4 4 4-4M3 20h18" />
+                  </svg>
+                  تحميل EasyMart Pro — مجاناً للتجربة
+                </a>
                 <a
                   href={FACEBOOK_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 py-3.5 text-sm font-semibold text-white shadow-lg shadow-cyan-500/30 hover:brightness-110 transition-all"
+                  className="inline-flex w-full items-center justify-center rounded-xl border border-cyan-400/20 py-2.5 text-xs font-medium text-cyan-400 hover:text-white hover:border-cyan-400/40 transition-all"
                 >
-                  طلب نسخة EasyMart Pro
+                  طلب ترخيص نسخة Pro عبر فيسبوك
                 </a>
               </div>
             </div>

@@ -8,6 +8,7 @@ const links = [
   { label: "خدماتنا", href: "#features" },
   { label: "نماذج الويب", href: "#work" },
   { label: "برنامج السوبرماركت (EasyMart)", href: "#desktop-apps" },
+  { label: "برنامج الإصلاح (EasyRepair)", href: "/easyrepair" },
   { label: "كيف أعمل", href: "#how-it-works" },
 ];
 

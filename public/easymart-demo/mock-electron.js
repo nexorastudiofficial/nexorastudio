@@ -545,13 +545,185 @@
   };
 
   // =========================================================================
-  // HONEST REAL-TIME SALES TRACKING (NO UNMADE / FABRICATED SALES)
-  // All sales data starts at ZERO and is only recorded when real transactions
-  // are actually completed by the user via the POS interface.
+  // HISTORICAL DEMO DATA — 90 days of realistic Algerian supermarket sales
+  // Includes: promotions, clearance discounts, returns, slow days, expense
+  // spikes, and occasional loss-making periods for a truthful P&L curve.
   // =========================================================================
 
+  // Deterministic-ish seeded random (keeps data stable across page reloads)
+  let _seed = 20261101;
+  function rand() {
+    _seed = (_seed * 1664525 + 1013904223) & 0xffffffff;
+    return ((_seed >>> 0) / 0xffffffff);
+  }
+  function randInt(min, max) { return min + Math.floor(rand() * (max - min + 1)); }
+  function randPick(arr) { return arr[Math.floor(rand() * arr.length)]; }
+
+  // Algerian week: Thu (4) / Fri (5) / Sat (6) are busy; Sun (0) / Mon (1) slow
+  const DAY_MULTIPLIER = [0.62, 0.70, 0.84, 0.90, 1.20, 1.28, 1.12]; // 0=Sun..6=Sat
+
+  // Special event days (offset from today): Ramadan-promo, Eid clearance,
+  // supplier price hike, spoilage write-off, etc.
+  // We mark whole day-offsets with a character:
+  //   'P' = promotion day  → prices cut 15-25% → thin/negative margins
+  //   'L' = loss day       → high spoilage / returns / below-cost clearance
+  //   'S' = slow dead day  → very low traffic (store closure / holiday)
+  //   'N' = normal
+  const DAY_TYPES = {};
+  // Sprinkle realistic events across 90 days
+  [85,84,83].forEach(d => DAY_TYPES[d] = 'S');   // 3-day closure ~3 months ago
+  [70,69,68,67].forEach(d => DAY_TYPES[d] = 'P'); // 4-day promo / soldes
+  [55].forEach(d => DAY_TYPES[d] = 'L');           // big spoilage write-off
+  [42,41,40,39,38].forEach(d => DAY_TYPES[d] = 'P'); // Eid promo week
+  [37].forEach(d => DAY_TYPES[d] = 'L');           // post-Eid returns & waste
+  [25,24].forEach(d => DAY_TYPES[d] = 'P');        // mid-month promo
+  [15].forEach(d => DAY_TYPES[d] = 'L');           // supplier price hike day
+  [7,6].forEach(d => DAY_TYPES[d] = 'P');          // recent weekend promo
+
+  // Build 90 days of historical sales
+  const historicalSales = [];
+  const historicalSaleItems = [];
+  let saleId = 1;
+  let itemId = 1;
+
+  for (let dayOffset = 89; dayOffset >= 1; dayOffset--) {
+    const refDate = new Date();
+    refDate.setDate(refDate.getDate() - dayOffset);
+    const dow = refDate.getDay();
+    const dayType = DAY_TYPES[dayOffset] || 'N';
+    const mult = DAY_MULTIPLIER[dow];
+
+    // Transaction count varies strongly by day type
+    let txCount;
+    if (dayType === 'S')      txCount = randInt(5, 15);           // near-closed
+    else if (dayType === 'P') txCount = Math.round((90 + rand() * 50) * mult); // promo rush
+    else if (dayType === 'L') txCount = Math.round((30 + rand() * 30) * mult); // slow/bad day
+    else                      txCount = Math.round((60 + rand() * 55) * mult); // normal
+
+    // Peak hours: 9-11h, 12-14h, 17-20h
+    const peakHours = [9,9,10,10,11,12,13,13,14,17,17,18,18,19,19,20];
+
+    for (let t = 0; t < txCount; t++) {
+      const hour = randPick(peakHours);
+      const minute = randInt(0, 59);
+      const pad = x => String(x).padStart(2, '0');
+      const dateStr = `${refDate.getFullYear()}-${pad(refDate.getMonth()+1)}-${pad(refDate.getDate())} ${pad(hour)}:${pad(minute)}:00`;
+
+      // 1-6 items per transaction (fewer on bad days)
+      const itemCount = dayType === 'L' ? randInt(1, 3) : randInt(2, 6);
+      let subtotal = 0;
+      let profit = 0;
+      const txItems = [];
+
+      for (let i = 0; i < itemCount; i++) {
+        const p = products[Math.floor(rand() * products.length)];
+        const qty = randInt(1, 3);
+
+        // Determine actual selling price based on day type
+        let unitPrice = p.selling_price;
+        if (dayType === 'P') {
+          // Promotion: 12-28% discount — can go below cost on some items
+          const discPct = 0.12 + rand() * 0.16;
+          unitPrice = Math.round(p.selling_price * (1 - discPct));
+        } else if (dayType === 'L') {
+          // Clearance / spoilage: 20-45% discount → often below cost
+          const discPct = 0.20 + rand() * 0.25;
+          unitPrice = Math.round(p.selling_price * (1 - discPct));
+        } else if (dayType === 'N' && rand() < 0.06) {
+          // Normal day: occasional small markdown (~6% of transactions)
+          unitPrice = Math.round(p.selling_price * (0.90 + rand() * 0.07));
+        }
+
+        const lineTotal  = unitPrice * qty;
+        const lineProfit = (unitPrice - p.cost_price) * qty; // can be negative
+
+        subtotal += lineTotal;
+        profit   += lineProfit;
+
+        txItems.push({
+          id:           itemId++,
+          sale_id:      saleId,
+          product_id:   p.id,
+          product_name: p.name,
+          barcode:      p.barcode,
+          quantity:     qty,
+          unit_price:   unitPrice,
+          cost_price:   p.cost_price,
+          total:        lineTotal,
+          profit:       lineProfit,
+        });
+      }
+
+      // Apply a whole-basket discount on promo days (5-12% extra off)
+      let discountTotal = 0;
+      if (dayType === 'P' && rand() < 0.35) {
+        const basketDisc = Math.round(subtotal * (0.05 + rand() * 0.07));
+        discountTotal = basketDisc;
+        subtotal  -= basketDisc;
+        profit    -= basketDisc;
+      }
+
+      // Returns: ~4% of normal txns, ~18% on loss days
+      const returnChance = dayType === 'L' ? 0.18 : (dayType === 'P' ? 0.07 : 0.04);
+      const isReturned = rand() < returnChance ? 1 : 0;
+      if (isReturned) {
+        // A return reverses profit and reduces total
+        profit  = -Math.abs(profit);
+        subtotal = -Math.abs(subtotal);
+      }
+
+      const method = rand() < 0.82 ? 'cash' : (rand() < 0.60 ? 'card' : 'ccp');
+
+      historicalSales.push({
+        id:             saleId,
+        receipt_number: `FAC-${String(saleId).padStart(5,'0')}`,
+        sale_number:    `FAC-${String(saleId).padStart(5,'0')}`,
+        subtotal:       Math.abs(subtotal),
+        total:          isReturned ? 0 : subtotal,
+        total_amount:   isReturned ? 0 : subtotal,
+        discount_total: discountTotal,
+        profit,
+        payment_method: method,
+        cashier_name:   randPick(['test','karim','sara','amira']),
+        customer_name:  'زبون عام',
+        is_returned:    isReturned,
+        created_at:     dateStr,
+      });
+      historicalSaleItems.push(...txItems);
+      saleId++;
+    }
+
+    // Add expense entries for loss days (spoilage, supplier penalties, etc.)
+    if (dayType === 'L') {
+      const expenseAmount = randInt(8000, 35000);
+      // Inject as a negative-profit ghost sale to pull the daily P&L down
+      const pad = x => String(x).padStart(2, '0');
+      historicalSales.push({
+        id:             saleId,
+        receipt_number: `EXP-${String(saleId).padStart(5,'0')}`,
+        sale_number:    `EXP-${String(saleId).padStart(5,'0')}`,
+        subtotal:       0,
+        total:          0,
+        total_amount:   0,
+        discount_total: 0,
+        profit:         -expenseAmount, // pure loss entry (spoilage / write-off)
+        payment_method: 'cash',
+        cashier_name:   'test',
+        customer_name:  'تسوية خسارة / تلف بضاعة',
+        is_returned:    0,
+        created_at:     `${refDate.getFullYear()}-${pad(refDate.getMonth()+1)}-${pad(refDate.getDate())} 23:59:00`,
+      });
+      saleId++;
+    }
+  }
+
+  // Session sales start empty — only real POS actions add to these
   const sessionSales = [];
   const sessionSaleItems = [];
+
+  // Merge helper: combine historical + live session for analytics queries
+  function allSales() { return [...historicalSales, ...sessionSales]; }
+  function allItems() { return [...historicalSaleItems, ...sessionSaleItems]; }
 
   // Mock Database Query Handler
   const mockDb = {
@@ -575,12 +747,8 @@
 
       // 4. Sales Time Series (group_key query)
       if (q.includes('group_key')) {
-        if (sessionSales.length === 0) {
-          return [];
-        }
-        // Aggregate real sales by day
         const grouped = {};
-        sessionSales.forEach(s => {
+        allSales().forEach(s => {
           const key = s.created_at.split(' ')[0];
           if (!grouped[key]) {
             grouped[key] = { group_key: key, sales: 0, tx_count: 0, items_sold: 0, profit: 0 };
@@ -589,16 +757,13 @@
           grouped[key].tx_count += 1;
           grouped[key].profit += (s.profit || 0);
         });
-        return Object.values(grouped);
+        return Object.values(grouped).sort((a, b) => a.group_key.localeCompare(b.group_key));
       }
 
       // 5. Historical Profit and Loss (month_key query)
       if (q.includes('month_key')) {
-        if (sessionSales.length === 0) {
-          return [];
-        }
         const grouped = {};
-        sessionSales.forEach(s => {
+        allSales().forEach(s => {
           const key = s.created_at.substring(0, 7);
           if (!grouped[key]) {
             grouped[key] = { month_key: key, gross_sales: 0, cogs: 0, gross_profit: 0, returns_val: 0, expenses: 0 };
@@ -607,13 +772,13 @@
           grouped[key].gross_profit += (s.profit || 0);
           grouped[key].cogs += (s.total - (s.profit || 0));
         });
-        return Object.values(grouped);
+        return Object.values(grouped).sort((a, b) => a.month_key.localeCompare(b.month_key));
       }
 
       // 6. Hourly Sales Distribution (24 Hours)
       if (q.includes('hour_num') || (q.includes('%h') && q.includes('hour'))) {
         const hours = Array.from({ length: 24 }, (_, i) => ({ hour_num: i, sales: 0, tx_count: 0 }));
-        sessionSales.forEach(s => {
+        allSales().forEach(s => {
           const h = parseInt(s.created_at.split(' ')[1].split(':')[0], 10);
           if (hours[h]) {
             hours[h].sales += s.total;
@@ -627,7 +792,7 @@
       if (q.includes('day_idx') || (q.includes('%w') && q.includes('day'))) {
         const dayNames = ['الأحد (Sunday)', 'الإثنين (Monday)', 'الثلاثاء (Tuesday)', 'الأربعاء (Wednesday)', 'الخميس (Thursday)', 'الجمعة (Friday)', 'السبت (Saturday)'];
         const days = dayNames.map((name, idx) => ({ day_idx: idx, day_name: name, sales: 0, tx_count: 0 }));
-        sessionSales.forEach(s => {
+        allSales().forEach(s => {
           const d = new Date(s.created_at.replace(' ', 'T')).getDay();
           if (days[d]) {
             days[d].sales += s.total;
@@ -639,36 +804,28 @@
 
       // 8. Category Sales Breakdown
       if (q.includes('category_name') || (q.includes('from sale_items') && q.includes('categories c'))) {
-        if (sessionSaleItems.length === 0) {
-          return [];
-        }
         const catMap = {};
-        sessionSaleItems.forEach(item => {
+        allItems().forEach(item => {
           const prod = products.find(p => p.id === item.product_id);
           const catId = prod?.category_id || 1;
           const cat = categories.find(c => c.id === catId);
           const catName = cat?.name || 'عام';
           if (!catMap[catId]) {
-            catMap[catId] = { category_id: catId, category_name: catName, color: '#0284c7', sales: 0, items_sold: 0, profit: 0 };
+            catMap[catId] = { category_id: catId, category_name: catName, color: cat?.color || '#0284c7', sales: 0, items_sold: 0, profit: 0 };
           }
           catMap[catId].sales += item.total;
           catMap[catId].items_sold += item.quantity;
           catMap[catId].profit += (item.profit || 0);
         });
-        return Object.values(catMap);
+        return Object.values(catMap).sort((a, b) => b.sales - a.sales);
       }
 
       // 9. Payment Methods Breakdown
       if (q.includes('payment_method') && q.includes('group by')) {
-        if (sessionSales.length === 0) {
-          return [];
-        }
         const pMap = {};
-        sessionSales.forEach(s => {
+        allSales().forEach(s => {
           const m = s.payment_method || 'cash';
-          if (!pMap[m]) {
-            pMap[m] = { method: m, count: 0, total: 0 };
-          }
+          if (!pMap[m]) pMap[m] = { method: m, count: 0, total: 0 };
           pMap[m].count += 1;
           pMap[m].total += s.total;
         });
@@ -677,11 +834,8 @@
 
       // 10. Top Selling Products
       if (q.includes('unitssold') || q.includes('revenue') || (q.includes('sum(si.quantity)') && q.includes('productid'))) {
-        if (sessionSaleItems.length === 0) {
-          return [];
-        }
         const prodMap = {};
-        sessionSaleItems.forEach(item => {
+        allItems().forEach(item => {
           if (!prodMap[item.product_id]) {
             prodMap[item.product_id] = { productId: item.product_id, productName: item.product_name, unitsSold: 0, revenue: 0, profit: 0 };
           }
@@ -695,7 +849,7 @@
       // 11. Product Performance Analytics
       if (q.includes('current_cost_price') || (q.includes('units_sold') && q.includes('product_name'))) {
         return products.map(p => {
-          const items = sessionSaleItems.filter(si => si.product_id === p.id);
+          const items = allItems().filter(si => si.product_id === p.id);
           const units = items.reduce((sum, i) => sum + i.quantity, 0);
           const rev = items.reduce((sum, i) => sum + i.total, 0);
           const prof = items.reduce((sum, i) => sum + (i.profit || 0), 0);
@@ -730,13 +884,13 @@
         return [];
       }
       if (q.includes('from cash_drawer')) {
-        const totalCash = sessionSales.filter(s => s.payment_method === 'cash').reduce((sum, s) => sum + s.total, 0);
+        const totalCash = allSales().filter(s => s.payment_method === 'cash').reduce((sum, s) => sum + s.total, 0);
         return [{ id: 1, opening_balance: 0, current_balance: totalCash, status: 'open' }];
       }
 
-      // Recent Transactions table (Returns only actual sales made in session)
+      // Recent Transactions — show latest 200 (session first, then historical)
       if (q.includes('from sales') || q.includes('from transactions')) {
-        return [...sessionSales].reverse();
+        return [...sessionSales, ...historicalSales].slice(0, 200).reverse();
       }
 
       if (q.includes('group by') || q.includes('count(')) {
@@ -766,12 +920,12 @@
         };
       }
 
-      // Dynamic Financial Totals from real session sales only
-      const totalRev = sessionSales.reduce((sum, s) => sum + s.total, 0);
-      const totalProfit = sessionSales.reduce((sum, s) => sum + (s.profit || 0), 0);
-      const totalItems = sessionSaleItems.reduce((sum, i) => sum + i.quantity, 0);
-      const totalCogs = sessionSaleItems.reduce((sum, i) => sum + (i.cost_price * i.quantity), 0);
-      const txCount = sessionSales.length;
+      // Dynamic Financial Totals — historical + live session combined
+      const totalRev = allSales().reduce((sum, s) => sum + s.total, 0);
+      const totalProfit = allSales().reduce((sum, s) => sum + (s.profit || 0), 0);
+      const totalItems = allItems().reduce((sum, i) => sum + i.quantity, 0);
+      const totalCogs = allItems().reduce((sum, i) => sum + (i.cost_price * i.quantity), 0);
+      const txCount = allSales().length;
       const avgBasket = txCount > 0 ? Math.round(totalRev / txCount) : 0;
 
       if (q.includes('cogs') || q.includes('items_sold')) {
@@ -1007,13 +1161,7 @@
     const style = document.createElement('style');
     style.id = 'easymart-pure-style';
     style.innerHTML = `
-      /* Hide sidebar and navigation completely */
-      aside,
-      aside.sidebar,
-      .sidebar,
-      .sidebar-header,
-      .sidebar-nav,
-      .sidebar-footer,
+      /* Hide non-navigable UI elements only — keep sidebar visible and clickable */
       [data-lang-dropdown],
       .floating-analytics-btn,
       .ai-chat-bubble,
@@ -1021,9 +1169,6 @@
       [class*="LeaderboardModal"],
       [class*="HelpModal"] {
         display: none !important;
-        width: 0 !important;
-        height: 0 !important;
-        visibility: hidden !important;
         pointer-events: none !important;
       }
 
@@ -1042,8 +1187,6 @@
       }
 
       .app-layout {
-        display: block !important;
-        grid-template-columns: 1fr !important;
         padding: 0 !important;
         margin: 0 !important;
         width: 100% !important;
