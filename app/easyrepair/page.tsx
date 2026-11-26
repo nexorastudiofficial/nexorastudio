@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import logo from "@/public/logo.png";
-import Navbar from "@/components/Navbar";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61591467674620";
@@ -108,7 +107,65 @@ const deviceTypes = [
 export default function EasyRepairPage() {
   return (
     <div className="min-h-screen bg-[#05060b] text-white" dir="rtl">
-      <Navbar />
+      {/* Top Navbar */}
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#05060b]/90 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-6 lg:px-8 gap-2 sm:gap-4 overflow-x-auto scrollbar-none">
+          {/* Brand */}
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0 whitespace-nowrap">
+            <Link href="/" className="flex items-center gap-2 group shrink-0 whitespace-nowrap">
+              <Image
+                src={logo}
+                alt="NexoraStudio"
+                width={28}
+                height={28}
+                className="h-7 w-7 object-contain"
+              />
+              <span className="text-xs sm:text-sm font-bold tracking-tight text-white group-hover:text-emerald-300 transition-colors whitespace-nowrap">
+                NexoraStudio
+              </span>
+            </Link>
+
+            <span className="text-zinc-600">/</span>
+
+            <div className="flex items-center gap-2 shrink-0 whitespace-nowrap">
+              <span className="text-xs font-bold text-emerald-400 bg-emerald-400/10 px-2.5 py-1 rounded-md border border-emerald-400/20 whitespace-nowrap">
+                EasyRepair
+              </span>
+              <span className="hidden xl:inline-block text-[11px] text-zinc-400 whitespace-nowrap">
+                نظام إدارة محلات إصلاح الأجهزة الإلكترونية
+              </span>
+            </div>
+          </div>
+
+          {/* Navigation Links */}
+          <div className="hidden lg:flex items-center gap-4 xl:gap-6 text-xs xl:text-sm text-zinc-400 shrink-0 whitespace-nowrap">
+            <a href="#workflow" className="hover:text-white transition-colors whitespace-nowrap">
+              سير العمل
+            </a>
+            <a href="#features" className="hover:text-white transition-colors whitespace-nowrap">
+              المميزات
+            </a>
+            <a href="#pricing" className="hover:text-white transition-colors whitespace-nowrap">
+              الأسعار
+            </a>
+          </div>
+
+          {/* Header Action CTA */}
+          <div className="flex items-center gap-3 shrink-0 whitespace-nowrap">
+            <a
+              href={DOWNLOAD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500 px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/25 transition-all hover:scale-105 whitespace-nowrap shrink-0"
+            >
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 3v13m0 0-4-4m4 4 4-4M3 20h18" />
+              </svg>
+              <span className="whitespace-nowrap">تحميل EasyRepair</span>
+            </a>
+          </div>
+        </div>
+      </header>
 
       {/* ── HERO ──────────────────────────────────────────────────────────── */}
       <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 pt-24 pb-20 text-center">
@@ -142,7 +199,7 @@ export default function EasyRepairPage() {
           {/* Price */}
           <div className="mt-8 inline-flex flex-col items-center">
             <div className="flex items-baseline gap-3">
-              <span className="text-5xl font-extrabold text-white">13,000 دج</span>
+              <span className="text-5xl font-extrabold text-white">15,000 دج</span>
             </div>
             <span className="mt-1 text-sm text-emerald-400 font-semibold">
               ترخيص دائم • دفع لمرة واحدة • دون رسوم شهرية
@@ -163,12 +220,10 @@ export default function EasyRepairPage() {
               تحميل EasyRepair — للتجربة
             </a>
             <a
-              href={FACEBOOK_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#pricing"
               className="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-white/20 bg-white/5 px-8 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
             >
-              طلب الترخيص والتفعيل
+              عرض السعر والمميزات
             </a>
           </div>
 
@@ -209,7 +264,7 @@ export default function EasyRepairPage() {
       </section>
 
       {/* ── REPAIR WORKFLOW ───────────────────────────────────────────────── */}
-      <section className="relative border-t border-white/5 py-16 sm:py-24">
+      <section id="workflow" className="relative border-t border-white/5 py-16 sm:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <span className="text-xs font-semibold text-emerald-400">سير العمل</span>
@@ -233,7 +288,7 @@ export default function EasyRepairPage() {
       </section>
 
       {/* ── FEATURES GRID ─────────────────────────────────────────────────── */}
-      <section className="relative border-t border-white/5 py-16 sm:py-24">
+      <section id="features" className="relative border-t border-white/5 py-16 sm:py-24">
         <div className="orb left-[-10rem] top-1/4 h-96 w-96 bg-violet-600/15 pointer-events-none" />
         <div className="orb right-[-8rem] bottom-1/4 h-96 w-96 bg-emerald-500/10 pointer-events-none" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -291,7 +346,7 @@ export default function EasyRepairPage() {
 
             <div className="my-6 border-t border-white/10 pt-6">
               <div className="flex items-baseline gap-2.5">
-                <span className="text-4xl font-extrabold text-white">13,000 دج</span>
+                <span className="text-4xl font-extrabold text-white">15,000 دج</span>
               </div>
               <div className="text-xs text-emerald-400 font-semibold mt-2">
                 ترخيص دائم لجهاز واحد • دفع لمرة واحدة • دعم فني مجاني 6 أشهر
@@ -352,7 +407,7 @@ export default function EasyRepairPage() {
               ابدأ بإدارة محل الإصلاح باحترافية
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm sm:text-base text-zinc-300">
-              نزّل النسخة التجريبية مجاناً وجرّب كل المميزات، ثم تواصل معنا للتفعيل الكامل بسعر 13,000 دج ترخيص دائم.
+              نزّل النسخة التجريبية مجاناً وجرّب كل المميزات، ثم تواصل معنا للتفعيل الكامل بسعر 15,000 دج ترخيص دائم.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               <a

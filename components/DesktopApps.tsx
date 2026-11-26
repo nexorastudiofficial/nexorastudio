@@ -17,6 +17,7 @@ const apps = [
     color: "from-cyan-500 to-violet-600",
     accentColor: "cyan",
     href: `${basePath}/easymart`,
+    downloadUrl: "https://www.mediafire.com/file/fyupz12p4asjj1k/EasyMart-Lite_Setup_v1.00.exe/file",
     slug: "easymart#lite",
     urlLabel: "nexorastudio / easymart — Lite",
   },
@@ -29,6 +30,7 @@ const apps = [
     color: "from-violet-500 to-fuchsia-600",
     accentColor: "violet",
     href: `${basePath}/easymart`,
+    downloadUrl: "https://www.mediafire.com/file/dv41eu6van1l5nz/EasyMart-Pro_Setup_v1.00.exe/file",
     slug: "easymart#pro",
     urlLabel: "nexorastudio / easymart — Pro",
   },
@@ -37,10 +39,11 @@ const apps = [
     name: "EasyRepair",
     tagline: "نظام إدارة محلات إصلاح الأجهزة الإلكترونية — تذاكر، قطع غيار، POS، زبائن، ورواتب",
     tags: ["إصلاح", "Repair Queue", "Spare Parts"],
-    price: "13,000 دج",
+    price: "15,000 دج",
     color: "from-emerald-500 to-teal-500",
     accentColor: "emerald",
     href: `${basePath}/easyrepair`,
+    downloadUrl: "https://www.mediafire.com/file/uvwdhmjte6ax8cq/EasyRepair_Setup_v1.00.exe/file",
     slug: "easyrepair",
     urlLabel: "nexorastudio / easyrepair",
   },
@@ -208,11 +211,22 @@ export default function DesktopApps() {
                 <span className={`inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r ${accentProgress} px-3 py-1 text-xs font-semibold text-white shadow-lg`}>
                   ترخيص دائم • {current.price}
                 </span>
+                <a
+                  href={current.downloadUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-bold text-slate-950 shadow-md hover:bg-zinc-200 transition-all hover:scale-105"
+                >
+                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 3v13m0 0-4-4m4 4 4-4M3 20h18" />
+                  </svg>
+                  تحميل {current.name} مجاناً
+                </a>
                 <Link
                   href={current.href}
                   className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-zinc-300 hover:bg-white/10 transition-colors"
                 >
-                  تفاصيل وتحميل ←
+                  صفحة التفاصيل ←
                 </Link>
               </div>
             </div>
@@ -275,28 +289,51 @@ export default function DesktopApps() {
         {/* ── App cards strip ── */}
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {apps.map((app, i) => (
-            <button
+            <div
               key={app.id}
               onClick={() => goTo(i)}
-              className={`group text-right rounded-2xl border p-5 backdrop-blur transition-all duration-200 ${
+              className={`group text-right rounded-2xl border p-5 backdrop-blur transition-all duration-200 cursor-pointer ${
                 i === active
                   ? "border-white/20 bg-white/[0.06]"
                   : "border-white/8 bg-white/[0.02] hover:border-white/15 hover:bg-white/[0.04]"
               }`}
             >
-              <div className="flex items-center gap-2">
-                <span
-                  className={`h-2 w-2 rounded-full ${
-                    i === active ? accentDot : "bg-white/20"
-                  }`}
-                />
-                <span className="text-sm font-semibold text-white">{app.name}</span>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`h-2 w-2 rounded-full ${
+                      i === active ? accentDot : "bg-white/20"
+                    }`}
+                  />
+                  <span className="text-sm font-semibold text-white">{app.name}</span>
+                </div>
+                <span className={`inline-block rounded-full bg-gradient-to-r ${app.color} px-2.5 py-0.5 text-xs font-semibold text-white`}>
+                  {app.price}
+                </span>
               </div>
               <p className="mt-2 text-xs leading-relaxed text-zinc-500 line-clamp-2">{app.tagline}</p>
-              <span className={`mt-3 inline-block rounded-full bg-gradient-to-r ${app.color} px-2.5 py-0.5 text-xs font-semibold text-white`}>
-                {app.price}
-              </span>
-            </button>
+              <div className="mt-4 flex items-center justify-between gap-2 pt-3 border-t border-white/5">
+                <Link
+                  href={app.href}
+                  onClick={(e) => e.stopPropagation()}
+                  className="text-xs text-zinc-400 hover:text-white transition-colors"
+                >
+                  صفحة البرنامج ←
+                </Link>
+                <a
+                  href={app.downloadUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-white bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg transition-colors"
+                >
+                  <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 3v13m0 0-4-4m4 4 4-4M3 20h18" />
+                  </svg>
+                  تحميل
+                </a>
+              </div>
+            </div>
           ))}
         </div>
 

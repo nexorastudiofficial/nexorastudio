@@ -395,23 +395,13 @@ export default function EasyMartPage() {
           {/* Header Action CTA */}
           <div className="flex items-center gap-3 shrink-0 whitespace-nowrap">
             <a
-              href={FACEBOOK_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#versions"
               className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-cyan-500/25 transition-all hover:scale-105 whitespace-nowrap shrink-0"
             >
-              <span className="whitespace-nowrap">طلب تجربة EasyMart</span>
-              <svg
-                viewBox="0 0 24 24"
-                className="h-3.5 w-3.5 rtl:-scale-x-100 shrink-0"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M5 12h14m-6-6 6 6-6 6" />
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 3v13m0 0-4-4m4 4 4-4M3 20h18" />
               </svg>
+              <span className="whitespace-nowrap">تحميل البرنامج (Lite / Pro)</span>
             </a>
           </div>
         </div>
@@ -476,37 +466,34 @@ export default function EasyMartPage() {
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/easymart/demo"
-              className="w-full sm:w-auto inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500 px-8 text-sm font-bold text-slate-950 shadow-xl shadow-emerald-500/25 transition-all hover:scale-105 hover:brightness-110"
+              className="w-full sm:w-auto inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500 px-7 text-sm font-bold text-slate-950 shadow-xl shadow-emerald-500/25 transition-all hover:scale-105 hover:brightness-110"
             >
               <span className="h-2 w-2 rounded-full bg-slate-950 animate-ping" />
               جرب واجهة البرنامج الآن (Live Demo)
             </Link>
 
             <a
-              href={FACEBOOK_URL}
+              href="https://www.mediafire.com/file/dv41eu6van1l5nz/EasyMart-Pro_Setup_v1.00.exe/file"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 px-8 text-sm font-semibold text-white shadow-xl shadow-cyan-500/30 transition-all hover:scale-105"
+              className="w-full sm:w-auto inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 px-7 text-sm font-semibold text-white shadow-xl shadow-cyan-500/30 transition-all hover:scale-105"
             >
-              اطلب نسختك الآن (Lite أو Pro)
-              <svg
-                viewBox="0 0 24 24"
-                className="h-4 w-4 rtl:-scale-x-100"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M5 12h14m-6-6 6 6-6 6" />
+              <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 3v13m0 0-4-4m4 4 4-4M3 20h18" />
               </svg>
+              تحميل EasyMart Pro مجاناً
             </a>
 
             <a
-              href="#versions"
+              href="https://www.mediafire.com/file/fyupz12p4asjj1k/EasyMart-Lite_Setup_v1.00.exe/file"
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-full sm:w-auto inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white/10"
             >
-              مقارنة الباقات والأسعار
+              <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 3v13m0 0-4-4m4 4 4-4M3 20h18" />
+              </svg>
+              تحميل EasyMart Lite مجاناً
             </a>
           </div>
         </div>
@@ -935,16 +922,30 @@ export default function EasyMartPage() {
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               <a
-                href={FACEBOOK_URL}
+                href="https://www.mediafire.com/file/dv41eu6van1l5nz/EasyMart-Pro_Setup_v1.00.exe/file"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full sm:w-auto items-center justify-center rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 px-8 py-3.5 text-sm font-semibold text-white shadow-xl shadow-cyan-500/30 hover:scale-105 transition-all"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 px-8 py-3.5 text-sm font-semibold text-white shadow-xl shadow-cyan-500/30 hover:scale-105 transition-all"
               >
-                تواصل معنا عبر فيسبوك
+                <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 3v13m0 0-4-4m4 4 4-4M3 20h18" />
+                </svg>
+                تحميل EasyMart Pro مجاناً
+              </a>
+              <a
+                href="https://www.mediafire.com/file/fyupz12p4asjj1k/EasyMart-Lite_Setup_v1.00.exe/file"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-8 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+              >
+                <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 3v13m0 0-4-4m4 4 4-4M3 20h18" />
+                </svg>
+                تحميل EasyMart Lite مجاناً
               </a>
               <Link
                 href="/contact"
-                className="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-white/20 bg-white/5 px-8 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+                className="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-white/10 bg-white/[0.02] px-6 py-3.5 text-sm font-semibold text-zinc-400 hover:text-white hover:bg-white/5 transition-colors"
               >
                 طلب استفسار وتخصيص
               </Link>
