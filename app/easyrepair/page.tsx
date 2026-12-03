@@ -6,7 +6,7 @@ import logo from "@/public/logo.png";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61591467674620";
-const DOWNLOAD_URL = "https://www.mediafire.com/file/31m9pe5ajj4a2ux/EasyRepair+Setup+v1.00.exe/file";
+const DOWNLOAD_URL = "https://www.mediafire.com/file/1y2g5rws8jc3360/EasyRepair+Setup+v1.00.exe/file";
 
 // ── Core features ────────────────────────────────────────────────────────────
 const features = [
