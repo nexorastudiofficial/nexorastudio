@@ -43,7 +43,7 @@ const apps = [
     color: "from-emerald-500 to-teal-500",
     accentColor: "emerald",
     href: `${basePath}/easyrepair`,
-    downloadUrl: "https://www.mediafire.com/file/bo7pbliu0uiihps/EasyRepair+Setup+v1.00.exe/file",
+    downloadUrl: "https://www.mediafire.com/file/ha3l8l5ufta33wp/EasyRepair+Setup+v1.00.exe/file",
     slug: "easyrepair",
     urlLabel: "nexorastudio / easyrepair",
   },
